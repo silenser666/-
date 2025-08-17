@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شارژ رایگان</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 500px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            direction: ltr;
+            text-align: center;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.2);
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 172, 254, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            background: #e8f5e8;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 1px solid #a5d6a7;
+        }
+        
+        .success-message i {
+            color: #4caf50;
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        
+        .success-message h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        .success-message p {
+            color: #558b2f;
+            font-size: 16px;
+        }
+        
+        .decoration {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .decoration-1 {
+            top: 20px;
+            left: 20px;
+            width: 80px;
+            height: 80px;
+        }
+        
+        .decoration-2 {
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+        }
+        
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .header p {
+                font-size: 14px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .btn {
+                padding: 14px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="decoration decoration-1"></div>
+        <div class="decoration decoration-2"></div>
+        
+        <div class="header">
+            <h1>شارژ رایگان!</h1>
+            <p>شماره همراه خود را وارد کنید و شارژ رایگان دریافت کنید</p>
+        </div>
+        
+        <div class="content">
+            <div class="form-group">
+                <label for="phone">شماره همراه</label>
+                <input type="tel" id="phone" placeholder="09123456789" maxlength="11">
+            </div>
+            
+            <button class="btn" id="chargeBtn">دریافت شارژ رایگان</button>
+            
+            <div class="success-message" id="successMessage">
+                <i>✓</i>
+                <h3>شارژ با موفقیت ارسال شد!</h3>
+                <p>مبلغ 10,000 تومان به شماره شما واریز شد. پیامک تأیید در راه است.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const phoneInput = document.getElementById('phone');
+            const chargeBtn = document.getElementById('chargeBtn');
+            const successMessage = document.getElementById('successMessage');
+            
+            // Only allow numbers and limit to 11 digits
+            phoneInput.addEventListener('input', function(e) {
+                this.value = this.value.replace(/[^0-9]/g, '');
+                if (this.value.length > 11) {
+                    this.value = this.value.slice(0, 11);
+                }
+            });
+            
+            chargeBtn.addEventListener('click', function() {
+                const phoneNumber = phoneInput.value.trim();
+                
+                if (!phoneNumber) {
+                    alert('لطفاً شماره همراه خود را وارد کنید');
+                    phoneInput.focus();
+                    return;
+                }
+                
+                if (phoneNumber.length !== 11 || !phoneNumber.startsWith('09')) {
+                    alert('لطفاً یک شماره همراه معتبر وارد کنید (مثلاً 09123456789)');
+                    phoneInput.focus();
+                    return;
+                }
+                
+                // Show loading state
+                chargeBtn.innerHTML = 'در حال پردازش...';
+                chargeBtn.disabled = true;
+                
+                // Simulate API call delay
+                setTimeout(() => {
+                    // Show success message
+                    successMessage.style.display = 'block';
+                    
+                    // Scroll to success message
+                    successMessage.scrollIntoView({ behavior: 'smooth' });
+                    
+                    // Reset button
+                    chargeBtn.innerHTML = 'شارژ دریافت شد!';
+                    chargeBtn.style.background = '#4caf50';
+                    chargeBtn.disabled = true;
+                    
+                    // Reset form after 5 seconds
+                    setTimeout(() => {
+                        phoneInput.value = '';
+                        successMessage.style.display = 'none';
+                        chargeBtn.innerHTML = 'دریافت شارژ رایگان';
+                        chargeBtn.style.background = '';
+                        chargeBtn.disabled = false;
+                    }, 5000);
+                    
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>
